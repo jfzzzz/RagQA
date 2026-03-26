@@ -1,0 +1,1 @@
+# 风格与约定\n- 当前只能从 `docs/rag-architecture.md` 推断约定，尚无实际代码风格文件。\n- 文档建议的后端结构：`api/`, `services/`, `tasks/`, `parsers/`, `retrievers/`, `prompts/`, `models/`, `schemas/`。\n- 文档建议的前端结构：`features/`, `api/`, `hooks/`, `types/`, `components/`, `pages/`。\n- 当前没有发现 lint、formatter、测试框架配置文件，后续开始实现时需要补齐。\n

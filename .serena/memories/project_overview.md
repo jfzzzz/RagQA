@@ -1,0 +1,1 @@
+# RagQA 项目概览\n- 仓库路径：E:\\person\\RagQA\n- 当前仓库内容：仅发现一份架构文档 `docs/rag-architecture.md`，未发现 backend/frontend 源码、README、依赖清单或 Docker 编排文件。\n- 项目目标：构建一套 RAG 知识库问答系统，覆盖文档上传、解析切块、检索、引用、流式回答、会话记录，并保留产品化演进空间。\n- 文档中的目标技术栈：React + TypeScript + Vite 前端，FastAPI 后端，PostgreSQL + pgvector，Redis + Worker，对象存储（本地/MinIO/S3），OpenAI Responses API 与 Embeddings API。\n- 当前判断：项目仍处于架构设计/方案阶段，不是可运行代码仓。\n

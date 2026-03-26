@@ -1,0 +1,1 @@
+# 建议命令\n当前仓库未提供可执行代码、依赖清单或启动脚本，因此暂无项目专属运行/测试命令。\n\n可用的通用检查命令：\n- 查看仓库结构：`rg --files E:/person/RagQA`\n- 搜索架构文档关键段落：`rg -n \"关键词\" E:/person/RagQA/docs/rag-architecture.md`\n\n如果后续补充 backend/frontend 代码，应重新记录以下命令：\n- 后端启动\n- 前端启动\n- 数据库迁移\n- 测试\n- lint/format\n

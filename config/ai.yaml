@@ -1,0 +1,56 @@
+defaults:
+  llm_model_key: chat_default
+  embedding_model_key: embed_default
+  retrieval_profile_key: default_dense
+
+providers:
+  openai:
+    api_style: openai
+    api_key_env: OPENAI_API_KEY
+    base_url: https://api.openai.com/v1
+    timeout_seconds: 60
+    supported_endpoints:
+      - responses
+      - embeddings
+  compatible_llm:
+    api_style: openai
+    api_key_env: COMPAT_LLM_API_KEY
+    base_url: https://example-llm.com/v1
+    timeout_seconds: 60
+    supported_endpoints:
+      - chat_completions
+  compatible_embed:
+    api_style: openai
+    api_key_env: COMPAT_EMBED_API_KEY
+    base_url: https://example-embed.com/v1
+    timeout_seconds: 60
+    supported_endpoints:
+      - embeddings
+
+llm_models:
+  chat_default:
+    provider_key: openai
+    endpoint: responses
+    model_name: gpt-5-mini
+    temperature: 0.2
+    max_output_tokens: 1200
+  chat_fallback:
+    provider_key: compatible_llm
+    endpoint: chat_completions
+    model_name: compatible-chat-model
+    temperature: 0.2
+    max_output_tokens: 1200
+
+embedding_models:
+  embed_default:
+    provider_key: openai
+    endpoint: embeddings
+    model_name: text-embedding-3-small
+    dimensions: 1536
+    batch_size: 32
+  embed_high_quality:
+    provider_key: openai
+    endpoint: embeddings
+    model_name: text-embedding-3-large
+    dimensions: 3072
+    batch_size: 16
