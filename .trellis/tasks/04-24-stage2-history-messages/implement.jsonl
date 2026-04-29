@@ -1,0 +1,34 @@
+# 实施记录
+
+## 后端
+
+### 1. Schema 扩展 `backend/app/schemas/conversation.py`
+- 新增 `CitationRead`：含 `id`, `source_id`, `source_label`, `snippet`, `chunk_id`, `created_at`
+- 新增 `MessageRead`：含 `id`, `conversation_id`, `role`, `status`, `content`, `created_at`, `updated_at`, `citations: list[CitationRead]`
+
+### 2. Service 方法 `backend/app/services/conversations.py`
+- `get_conversation()`：按 ID 单条查询（预加载 `scopes`）
+- `get_conversation_messages()`：按 `conversation_id` 查询消息，按 `created_at` 升序，预加载 `citations`
+
+### 3. 路由 `backend/app/api/routes/conversations.py`
+- 新增 `GET /api/conversations/{id}/messages`
+- 若会话不存在返回 404
+- 使用 `MessageRead.model_validate()` 序列化
+
+## 前端
+
+### 4. 类型扩展 `frontend/src/types/index.ts`
+- 新增 `Message` 类型接口
+
+### 5. API 封装 `frontend/src/api/index.ts`
+- `conversationApi.getMessages(id)` 封装
+
+### 6. Chat 页面 `frontend/src/pages/Chat/index.tsx`
+- 新增 `handleSelectConversation`：点击会话后调用 `getMessages` 加载历史
+- 新增 `handleNewChat`：清空消息区，准备新会话
+- 会话列表增加「新会话」按钮
+- 当前活动会话高亮显示
+
+## 验证
+- [x] 后端测试：16 passed ✅
+- [x] 前端类型检查：无报错 ✅

@@ -1,0 +1,31 @@
+# 实施记录
+
+## 后端
+
+### 1. `DELETE /api/documents/{id}` `backend/app/api/routes/documents.py`
+- 新增路由处理器
+- 调用 `DocumentIngestionService.delete_document()`
+
+### 2. `POST /api/documents/{id}/reindex` `backend/app/api/routes/documents.py`
+- 新增路由处理器
+- 调用 `DocumentIngestionService.reindex_document()`
+
+### 3. `DocumentIngestionService` 新增方法 `backend/app/services/documents.py`
+- `delete_document()`：删除物理文件 + 数据库记录（外键级联自动清理 chunks/embeddings）
+- `reindex_document()`：重置状态、创建新 Job、调度后台任务
+
+### 4. `documentApi` 新增前端 API `frontend/src/api/index.ts`
+- `reindex()` 方法
+
+## 前端
+
+### 1. 知识库详情页 `frontend/src/pages/KnowledgeBases/Detail.tsx`
+- 新增重新索引按钮（`RefreshCw` 图标）
+- 调用 `documentApi.reindex`
+- 删除和重新索引后自动刷新文档列表
+
+## 验证
+- [x] 删除接口：返回 204，级联清理数据库和文件
+- [x] 重新索引接口：返回 202，生成新的 reindex job
+- [x] 前端：详情页可正常删除和重新索引
+- [x] 代码规范：遵循 trellis spec 的分层、依赖注入、类型注解等要求
