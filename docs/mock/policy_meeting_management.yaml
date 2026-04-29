@@ -1,0 +1,72 @@
+metadata:
+  doc_no: "MOCK-ADM-MTG-004"
+  version: "v1.0"
+  owner_department: "行政部"
+  effective_date: "2026-01-01"
+  scope: "全体员工"
+
+policy:
+  title: "会议管理制度（示例）"
+  purpose:
+    - "减少低效会议"
+    - "提升决策质量与可追溯性"
+    - "统一会议纪要与行动项管理"
+  meeting_types:
+    - key: "daily"
+      name: "日例会"
+      max_minutes: 15
+      required_outputs:
+        - "当日阻塞点"
+        - "需要协作的事项"
+    - key: "review"
+      name: "评审会"
+      max_minutes: 60
+      required_outputs:
+        - "评审结论"
+        - "风险与依赖"
+        - "行动项与负责人"
+    - key: "decision"
+      name: "决策会"
+      max_minutes: 45
+      required_outputs:
+        - "决策事项"
+        - "备选方案"
+        - "决策依据"
+        - "生效时间"
+
+rules:
+  scheduling:
+    - "会议邀请需包含：主题、目标、议程、参会人角色（必须/可选）、预读材料链接。"
+    - "参会人超过 8 人的会议，应说明必要性并缩短时长或拆分议题。"
+    - "跨部门会议建议提前 1 个工作日发出邀请。"
+  during_meeting:
+    - "主持人负责控制议程、时间与结论确认。"
+    - "无明确产出或超时未收敛的议题应转为异步讨论或另约专题会。"
+    - "会议中讨论敏感信息应遵守信息安全规范。"
+  minutes:
+    template:
+      - "会议主题"
+      - "时间/地点（或线上链接）"
+      - "参会人"
+      - "讨论要点"
+      - "结论"
+      - "行动项（Action Items）"
+    action_item_fields:
+      - "item"
+      - "owner"
+      - "due_date"
+      - "status"
+  cancellation:
+    - "会议无议程/预读材料可取消或改为异步。"
+    - "如关键参会人缺席且无法授权，会议应延期。"
+
+violations:
+  - level: "提示"
+    examples:
+      - "会议邀请缺少议程"
+      - "纪要未在 24 小时内发布"
+  - level: "整改"
+    examples:
+      - "多次无效会议影响交付"
+      - "行动项长期无人跟进"
+

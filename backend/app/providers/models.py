@@ -59,6 +59,7 @@ class ResolvedLLMModel(BaseModel):
     base_url: str
     api_key_env: str
     api_key_configured: bool
+    timeout_seconds: int
     temperature: float
     max_output_tokens: int | None = None
 
@@ -71,5 +72,6 @@ class ResolvedEmbeddingModel(BaseModel):
     base_url: str
     api_key_env: str
     api_key_configured: bool
+    timeout_seconds: int
     dimensions: int | None = None
     batch_size: int

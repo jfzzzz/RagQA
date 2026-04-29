@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>差旅与费用报销管理办法（示例）</title>
+    <style>
+      :root {
+        --ink: #1f2937;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --bg: #ffffff;
+        --badge: #111827;
+      }
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        margin: 0;
+        padding: 32px 18px;
+      }
+      .page {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+      header {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 18px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        letter-spacing: 0.2px;
+      }
+      .meta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 16px;
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      .badge {
+        display: inline-block;
+        background: var(--badge);
+        color: #fff;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 12px;
+        margin-left: 8px;
+      }
+      section {
+        margin-top: 18px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 18px;
+      }
+      h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+      }
+      p, li {
+        line-height: 1.7;
+        font-size: 14px;
+      }
+      ul { padding-left: 18px; margin: 0; }
+      .note {
+        border-left: 4px solid #111827;
+        background: #f9fafb;
+        padding: 10px 12px;
+        border-radius: 10px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 13px;
+      }
+      th, td {
+        border: 1px solid var(--border);
+        text-align: left;
+        padding: 10px 10px;
+        vertical-align: top;
+      }
+      th { background: #f9fafb; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>差旅与费用报销管理办法 <span class="badge">示例</span></h1>
+        <div class="meta">
+          <div>文号：MOCK-FIN-TRV-003</div>
+          <div>版本：v1.0</div>
+          <div>发布部门：财务部</div>
+          <div>生效日期：2026-01-01</div>
+          <div>适用范围：因公出差产生的交通、住宿、餐饮等费用</div>
+          <div>审批原则：事前预算、事中合规、事后可追溯</div>
+        </div>
+      </header>
+
+      <section>
+        <h2>1. 基本原则</h2>
+        <ul>
+          <li>差旅应以满足业务目标为前提，兼顾成本与效率。</li>
+          <li>费用报销须真实、合法、与业务相关，并提供合规票据。</li>
+          <li>严禁拆分报销、虚开发票、冒领补贴等行为。</li>
+        </ul>
+        <p class="note">提示：本示例未绑定任何真实地区政策与税务口径，仅用于测试文档解析与切块。</p>
+      </section>
+
+      <section>
+        <h2>2. 预订与审批</h2>
+        <ul>
+          <li>出差申请需在系统提交：目的地、起止日期、预算、同行人员（如有）。</li>
+          <li>交通/住宿优先通过公司指定渠道预订；如需自订，须在申请中说明原因。</li>
+          <li>审批链：直属上级 -> 部门负责人（跨部门/高额）-> 财务备案。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. 费用标准（示例）</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>类别</th>
+              <th>标准/限制</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>住宿</td>
+              <td>按城市等级设置上限（示例：一线 ≤ 600/晚）</td>
+              <td>超标需提前审批并在报销时备注原因</td>
+            </tr>
+            <tr>
+              <td>交通</td>
+              <td>高铁二等座/经济舱为主</td>
+              <td>因紧急任务可选择更高等级，需说明</td>
+            </tr>
+            <tr>
+              <td>餐饮</td>
+              <td>按出差天数补贴或据实报销（二选一）</td>
+              <td>同一行程不得重复享受两种方式</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>4. 报销材料与时限</h2>
+        <ul>
+          <li>报销时限：出差结束后 10 个工作日内提交。</li>
+          <li>必备材料：出差申请单、行程证明（如有）、发票/电子票据、支付凭证。</li>
+          <li>票据要求：抬头、税号、金额等要素完整；电子票据需保留原始文件。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. 违规处理</h2>
+        <ul>
+          <li>虚假报销、伪造票据：一经查实，费用不予报销并按纪律制度处理。</li>
+          <li>重复报销、拆分报销：追回款项并视情节进行处罚。</li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
+

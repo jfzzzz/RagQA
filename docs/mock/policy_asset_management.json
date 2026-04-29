@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "doc_no": "MOCK-IT-ASSET-005",
+    "version": "v1.0",
+    "owner_department": "IT 运维",
+    "effective_date": "2026-01-01",
+    "scope": "公司资产（电脑、显示器、工卡、门禁卡、软件许可证等）"
+  },
+  "policy": {
+    "title": "资产领用与归还管理办法（示例）",
+    "purpose": [
+      "规范资产登记与流转",
+      "降低资产丢失与滥用风险",
+      "保障入离职流程顺畅"
+    ],
+    "definitions": [
+      { "key": "asset", "desc": "公司可追溯的硬件或软件资源" },
+      { "key": "custodian", "desc": "资产保管责任人" }
+    ],
+    "rules": {
+      "request": [
+        "新员工入职由部门在系统提交资产申请，注明岗位与用途。",
+        "临时借用需标注借用期限与归还日期。"
+      ],
+      "handover": [
+        "领用时需核对序列号与外观状态，确认后签收。",
+        "软件许可证需记录分配账号或设备标识。"
+      ],
+      "return": [
+        "离职或换岗需在流程节点前完成归还与验收。",
+        "归还后 IT 负责数据清理与设备复位。"
+      ],
+      "loss": [
+        "资产遗失需在 24 小时内上报并提交情况说明。",
+        "因个人重大过失造成损失的，按纪律制度与财务规定处理。"
+      ]
+    },
+    "records": {
+      "required_fields": [
+        "asset_id",
+        "asset_type",
+        "serial_no",
+        "custodian",
+        "department",
+        "status",
+        "issued_at",
+        "returned_at"
+      ]
+    }
+  }
+}
+

@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import os
 from functools import lru_cache
 
 import yaml
@@ -38,7 +37,7 @@ class AIConfigLoader:
                     base_url=provider.base_url,
                     supported_endpoints=provider.supported_endpoints,
                     api_key_env=provider.api_key_env,
-                    api_key_configured=bool(os.getenv(provider.api_key_env)),
+                    api_key_configured=bool(self.settings.get_env_value(provider.api_key_env)),
                 )
             )
 
@@ -49,6 +48,11 @@ class AIConfigLoader:
         target_key = model_key or config.defaults.llm_model_key
         llm_model = config.llm_models[target_key]
         provider = config.providers[llm_model.provider_key]
+        if llm_model.endpoint not in provider.supported_endpoints:
+            raise ValueError(
+                f"LLM model '{target_key}' requests unsupported endpoint '{llm_model.endpoint}' "
+                f"for provider '{llm_model.provider_key}'."
+            )
 
         return ResolvedLLMModel(
             model_key=target_key,
@@ -57,7 +61,8 @@ class AIConfigLoader:
             model_name=llm_model.model_name,
             base_url=provider.base_url,
             api_key_env=provider.api_key_env,
-            api_key_configured=bool(os.getenv(provider.api_key_env)),
+            api_key_configured=bool(self.settings.get_env_value(provider.api_key_env)),
+            timeout_seconds=provider.timeout_seconds,
             temperature=llm_model.temperature,
             max_output_tokens=llm_model.max_output_tokens,
         )
@@ -75,7 +80,8 @@ class AIConfigLoader:
             model_name=embedding_model.model_name,
             base_url=provider.base_url,
             api_key_env=provider.api_key_env,
-            api_key_configured=bool(os.getenv(provider.api_key_env)),
+            api_key_configured=bool(self.settings.get_env_value(provider.api_key_env)),
+            timeout_seconds=provider.timeout_seconds,
             dimensions=embedding_model.dimensions,
             batch_size=embedding_model.batch_size,
         )

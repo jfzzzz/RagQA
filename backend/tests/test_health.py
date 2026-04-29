@@ -14,3 +14,5 @@ def test_health_endpoint_returns_backend_status() -> None:
     assert payload["service"] == "RagQA Backend"
     assert payload["status"] in {"ok", "degraded"}
     assert payload["checks"]["ai_config"]["file_exists"] is True
+    assert "connected" in payload["checks"]["database"]
+    assert "connected" in payload["checks"]["redis"]
