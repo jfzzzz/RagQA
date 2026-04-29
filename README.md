@@ -206,4 +206,4 @@ cd frontend && pnpm build
 
 ## License
 
-Private — 内部使用
+MIT
